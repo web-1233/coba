@@ -1,0 +1,886 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUVERCOTTRAVEL - Rental Mobil & Motor</title>
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Palette Warna (Ungu & Merah Muda) */
+            --primary-gradient: linear-gradient(135deg, #8E2DE2 0%, #FF0080 100%); /* Ungu ke Pink */
+            --secondary-gradient: linear-gradient(135deg, #DA22FF 0%, #9733EE 100%);
+            --accent-purple: #8E2DE2;
+            --accent-pink: #FF0080;
+            
+            --bg-light: #F8F9FA;
+            --white: #FFFFFF;
+            --text-dark: #2D3748;
+            --text-gray: #718096;
+            --success: #25D366; /* Warna WA */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 15px rgba(142, 45, 226, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .logo span {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-purple);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: var(--primary-gradient);
+            color: var(--white);
+            padding: 100px 0 80px 0;
+            text-align: center;
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            box-shadow: 0 10px 30px rgba(142, 45, 226, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+        }
+
+        .btn-cta {
+            background-color: var(--white);
+            color: var(--accent-purple);
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            background-color: #f0f0f0;
+        }
+
+        /* --- TESTIMONI SECTION --- */
+        .testimoni-section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--text-dark);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            display: block;
+            width: 50%;
+            height: 4px;
+            background: var(--primary-gradient);
+            margin: 8px auto 0;
+            border-radius: 2px;
+        }
+
+        .testimoni-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimoni-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            border: 1px solid #eee;
+        }
+
+        .stars {
+            color: #FFD700;
+            margin-bottom: 15px;
+        }
+
+        .testimoni-text {
+            font-style: italic;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        .testimoni-user {
+            font-weight: 700;
+            color: var(--accent-purple);
+        }
+
+        /* --- UNIT GRID --- */
+        .unit-section-title {
+            text-align: center;
+            margin: 80px 0 40px 0;
+        }
+        
+        .unit-section-title h2 {
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            padding-bottom: 20px;
+        }
+
+        /* --- CARDS --- */
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(142, 45, 226, 0.15);
+        }
+
+        .card-img-wrapper {
+            width: 100%;
+            height: 190px;
+            overflow: hidden;
+            background-color: #eee;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .card:hover .card-img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .card-body {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+
+        .card-category {
+            font-size: 0.8rem;
+            background: var(--primary-gradient);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            align-self: flex-start;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .specs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+            color: var(--text-gray);
+        }
+
+        .specs span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .price-tag {
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price-text {
+            font-weight: 700;
+            color: var(--accent-purple);
+            font-size: 1.1rem;
+        }
+
+        .price-label {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            display: block;
+        }
+
+        .btn-book {
+            background: var(--primary-gradient);
+            color: var(--white);
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: opacity 0.2s;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(142, 45, 226, 0.3);
+        }
+
+        .btn-book:hover {
+            opacity: 0.9;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 60px 0 20px 0;
+            margin-top: 80px;
+            border-top: 5px solid var(--accent-pink);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 20px;
+            color: var(--white);
+            font-size: 1.2rem;
+        }
+
+        .footer-col p, .footer-col a {
+            color: #a0aec0;
+            margin-bottom: 12px;
+            display: block;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .social-icons a {
+            font-size: 1.6rem;
+            margin-right: 20px;
+            transition: color 0.3s;
+            display: inline-block;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent-pink);
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #4a5568;
+            padding-top: 20px;
+            color: #718096;
+            font-size: 0.85rem;
+        }
+
+        /* --- MODAL (POPUP) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(45, 55, 72, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 35px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 420px;
+            position: relative;
+            animation: zoomIn 0.3s ease-out;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-gray);
+            transition: color 0.2s;
+        }
+        
+        .close-modal:hover {
+            color: var(--accent-pink);
+        }
+
+        .modal-title {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-gray);
+            margin-bottom: 5px;
+        }
+
+        .modal-vehicle-name {
+            color: var(--accent-purple);
+            font-weight: 800;
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+        }
+
+        /* Driver Options Styling */
+        .driver-option {
+            display: flex;
+            background: #EDF2F7;
+            padding: 6px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .driver-option label {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-gray);
+            transition: all 0.3s;
+        }
+
+        .driver-option input[type="radio"] {
+            display: none;
+        }
+
+        /* Styling ketika dipilih */
+        .driver-option input[type="radio"]:checked + label {
+            background: var(--white);
+            color: var(--accent-purple);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .final-price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+        }
+        
+        .final-price small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-gray);
+        }
+
+        .btn-confirm-wa {
+            background: var(--success);
+            color: var(--white);
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn-confirm-wa:hover {
+            background: #1ebc57;
+            transform: translateY(-2px);
+        }
+
+        /* --- FLOATING WA --- */
+        .floating-wa {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--success);
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 35px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 99;
+            transition: transform 0.3s;
+            text-decoration: none;
+            border: 3px solid white;
+        }
+
+        .floating-wa:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-wrapper {
+                flex-direction: column;
+                height: auto;
+                padding: 15px 0;
+            }
+            nav ul {
+                margin-top: 15px;
+                gap: 20px;
+                font-size: 0.9rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">
+                <!-- Logo Image Placeholder -->
+                <img src="p6.jpg" alt="Logo">
+                <span>PUVERCOTTRAVEL</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#hero">Beranda</a></li>
+                    <li><a href="#mobil">Rental Mobil</a></li>
+                    <li><a href="#motor">Rental Motor</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="container">
+            <h1>Sewa Mobil & Motor Stylish</h1>
+            <p>Nikmati perjalanan nyaman dengan pilihan unit terbaik. Harga transparan, proses cepat, dan tersedia opsi supir profesional.</p>
+            <a href="#mobil" class="btn-cta">Lihat Armada Kami</a>
+        </div>
+    </section>
+
+    <!-- Testimoni Section -->
+    <section id="testimoni" class="testimoni-section container">
+        <div class="section-title">
+            <h2>Kata Pelanggan Kami</h2>
+            <p style="color: var(--text-gray); margin-top: 10px;">Pengalaman nyata dari pelanggan yang puas</p>
+        </div>
+        <div class="testimoni-grid">
+            <div class="testimoni-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="testimoni-text">"Mobilnya bersih banget dan wangi. Supirnya juga ramah dan hafal jalan. Sangat rekomended untuk liburan keluarga!"</p>
+                <h4 class="testimoni-user">Andi Pratama</h4>
+            </div>
+            <div class="testimoni-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="testimoni-text">"Booking motor lewat WA cepet banget responnya. Motornya mulus gak ada kendala. Sukses terus PUVERCOTTRAVEL!"</p>
+                <h4 class="testimoni-user">Siti Aminah</h4>
+            </div>
+            <div class="testimoni-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="testimoni-text">"Harga termasuk murah untuk pelayanan sebagus ini. Saya suka dengan warna desain webnya, bikin pengen booking terus."</p>
+                <h4 class="testimoni-user">Budi Santoso</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mobil Section -->
+    <section id="mobil" class="container">
+        <div class="unit-section-title">
+            <h2>Armada Mobil (11 Unit)</h2>
+            <p>Pilih opsi supir atau lepas kunci saat melakukan booking.</p>
+        </div>
+        <div class="grid-container" id="car-list">
+            <!-- Mobil akan di-render oleh JavaScript -->
+        </div>
+    </section>
+
+    <!-- Motor Section -->
+    <section id="motor" class="container" style="background-color: #fff; padding: 40px; border-radius: 20px; margin-top: 60px; margin-bottom: 60px; box-shadow: 0 5px 25px rgba(0,0,0,0.03);">
+        <div class="unit-section-title">
+            <h2>Armada Motor (13 Unit)</h2>
+            <p>Siap pakai untuk menembus kemacetan kota.</p>
+        </div>
+        <div class="grid-container" id="motor-list">
+            <!-- Motor akan di-render oleh JavaScript -->
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="kontak">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>PUVERCOTTRAVEL</h3>
+                    <p>Partner perjalanan terbaik Anda dengan armada lengkap dan pelayanan modern.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Lokasi & Kontak</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Jl. Sudirman No. 123, Jakarta</p>
+                    <p><i class="fas fa-phone"></i> +62 822-3487-8638</p>
+                    <p><i class="fas fa-envelope"></i> info@puvercottravel.com</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Ikuti Kami</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 PUVERCOTTRAVEL. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/6282234878638" class="floating-wa" target="_blank" aria-label="Chat WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Modal Booking -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="modal-title">Detail Booking</div>
+            <div class="modal-vehicle-name" id="modalVehicleName">Nama Unit</div>
+
+            <!-- Opsi Driver (Hanya muncul jika mobil) -->
+            <div class="driver-option" id="driverOptions">
+                <input type="radio" id="opt_self" name="driver_opt" value="self" checked onchange="updatePrice()">
+                <label for="opt_self">Lepas Kunci</label>
+
+                <input type="radio" id="opt_driver" name="driver_opt" value="driver" onchange="updatePrice()">
+                <label for="opt_driver">Dgn Supir</label>
+            </div>
+
+            <div class="final-price">
+                <small>Total / Hari</small>
+                <div id="modalPriceDisplay">Rp 0</div>
+            </div>
+
+            <button class="btn-confirm-wa" onclick="sendToWA()">
+                <i class="fab fa-whatsapp"></i> Lanjut ke WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA UNIT ---
+        // Menggunakan Picsum Photos untuk placeholder gambar
+        // Mobil: 11 Unit
+        const cars = [
+            { id: 1, name: "FWD Avanza", type: "MPV", seats: 7, trans: "Manual", price: 350000, priceDriver: 550000, img: "p8.jpg" },
+            { id: 2, name: "Honda Brio", type: "City Car", seats: 5, trans: "Matic", price: 300000, priceDriver: 450000, img: "p1.jpg" },
+            { id: 3, name: "Toyota Innova Reborn", type: "MPV", seats: 7, trans: "Matic", price: 500000, priceDriver: 750000, img: "p7.jpg" },
+            { id: 4, name: "Mitsubishi Xpander", type: "MPV", seats: 7, trans: "Matic", price: 450000, priceDriver: 650000, img: "agya.jpg" },
+            { id: 5, name: "Suzuki Ertiga", type: "MPV", seats: 7, trans: "Manual", price: 350000, priceDriver: 550000, img: "ayla.jpg" },
+            { id: 6, name: "Toyota Fortuner", type: "SUV", seats: 7, trans: "Matic", price: 900000, priceDriver: 1200000, img: "brv.jpg" },
+            { id: 7, name: "Honda HR-V", type: "SUV", seats: 5, trans: "Matic", price: 600000, priceDriver: 800000, img: "ex.jpg" },
+            { id: 8, name: "Daihatsu Xenia", type: "MPV", seats: 7, trans: "Manual", price: 300000, priceDriver: 500000, img: "hrv.jpg" },
+            { id: 9, name: "Toyota Hiace", type: "Minibus", seats: 14, trans: "Manual", price: 1000000, priceDriver: 1300000, img: "innov.jpg" },
+            { id: 10, name: "Honda Jazz", type: "Hatchback", seats: 5, trans: "Matic", price: 350000, priceDriver: 500000, img: "mobilio.jpg" },
+            { id: 11, name: "Toyota Alphard", type: "Luxury", seats: 6, trans: "Matic", price: 1500000, priceDriver: 2000000, img: "" }
+        ];
+
+        // Motor: 13 Unit
+        const motors = [
+            { id: 101, name: "Honda NMAX", type: "Matic", cc: "155cc", price: 100000, img: "fazio.jpg" },
+            { id: 102, name: "Yamaha Aerox", type: "Matic", cc: "155cc", price: 100000, img: "beat1.jpg" },
+            { id: 103, name: "Honda Vario 160", type: "Matic", cc: "160cc", price: 90000, img: "beat.jpg" },
+            { id: 104, name: "Honda Beat", type: "Matic", cc: "110cc", price: 70000, img: "pcx.jpg" },
+            { id: 105, name: "Yamaha NMAX", type: "Matic", cc: "155cc", price: 100000, img: "scoopy.jpg" },
+            { id: 106, name: "Honda PCX", type: "Matic", cc: "160cc", price: 120000, img: "vespa.jpg" },
+            { id: 107, name: "Yamaha XMAX", type: "Matic", cc: "250cc", price: 150000, img: "nmax.jpg" },
+            { id: 108, name: "Honda Scoopy", type: "Matic", cc: "110cc", price: 80000, img: "https://picsum.photos/seed/motor8/400/250" },
+            { id: 109, name: "Yamaha Fazzio", type: "Matic", cc: "125cc", price: 80000, img: "https://picsum.photos/seed/motor9/400/250" },
+            { id: 110, name: "Honda Genio", type: "Matic", cc: "110cc", price: 75000, img: "https://picsum.photos/seed/motor10/400/250" },
+            { id: 111, name: "Yamaha Mio M3", type: "Matic", cc: "125cc", price: 70000, img: "https://picsum.photos/seed/motor11/400/250" },
+            { id: 112, name: "Honda Vario 125", type: "Matic", cc: "125cc", price: 85000, img: "https://picsum.photos/seed/motor12/400/250" },
+            { id: 113, name: "Kawasaki Ninja 250", type: "Sport", cc: "250cc", price: 300000, img: "https://picsum.photos/seed/motor13/400/250" }
+        ];
+
+        // --- RENDER FUNCTIONS ---
+        
+        function formatRupiah(number) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(number);
+        }
+
+        function renderCars() {
+            const container = document.getElementById('car-list');
+            let html = '';
+            cars.forEach(car => {
+                html += `
+                    <div class="card">
+                        <div class="card-img-wrapper">
+                            <img src="${car.img}" alt="${car.name}">
+                        </div>
+                        <div class="card-body">
+                            <span class="card-category">${car.type}</span>
+                            <h3 class="card-title">${car.name}</h3>
+                            <div class="specs">
+                                <span><i class="fas fa-chair"></i> ${car.seats} Kursi</span>
+                                <span><i class="fas fa-cog"></i> ${car.trans}</span>
+                            </div>
+                            <div class="price-tag">
+                                <div>
+                                    <span class="price-label">Mulai dari</span>
+                                    <div class="price-text">${formatRupiah(car.price)} <small>/hari</small></div>
+                                </div>
+                                <button class="btn-book" onclick="openModal('car', ${car.id})">Pesan</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function renderMotors() {
+            const container = document.getElementById('motor-list');
+            let html = '';
+            motors.forEach(motor => {
+                html += `
+                    <div class="card">
+                        <div class="card-img-wrapper">
+                            <img src="${motor.img}" alt="${motor.name}">
+                        </div>
+                        <div class="card-body">
+                            <span class="card-category">${motor.type}</span>
+                            <h3 class="card-title">${motor.name}</h3>
+                            <div class="specs">
+                                <span><i class="fas fa-tachometer-alt"></i> ${motor.cc}</span>
+                            </div>
+                            <div class="price-tag">
+                                <div>
+                                    <span class="price-label">Harga Sewa</span>
+                                    <div class="price-text">${formatRupiah(motor.price)} <small>/hari</small></div>
+                                </div>
+                                <button class="btn-book" onclick="openModal('motor', ${motor.id})">Pesan</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        // --- MODAL LOGIC ---
+
+        let selectedItem = null;
+
+        function openModal(type, id) {
+            const modal = document.getElementById('bookingModal');
+            const title = document.getElementById('modalVehicleName');
+            const driverOptionDiv = document.getElementById('driverOptions');
+
+            if (type === 'car') {
+                selectedItem = cars.find(c => c.id === id);
+                // TAMPILKAN opsi driver untuk mobil
+                driverOptionDiv.style.display = 'flex'; 
+                document.getElementById('opt_self').checked = true;
+            } else {
+                selectedItem = motors.find(m => m.id === id);
+                // SEMBUYIKAN opsi driver untuk motor
+                driverOptionDiv.style.display = 'none';
+                document.getElementById('opt_self').checked = true;
+            }
+
+            title.textContent = selectedItem.name;
+            updatePrice();
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('bookingModal').style.display = 'none';
+        }
+
+        function updatePrice() {
+            const isDriver = document.getElementById('opt_driver').checked;
+            let price = 0;
+
+            if (selectedItem.priceDriver) { // Ini mobil
+                price = isDriver ? selectedItem.priceDriver : selectedItem.price;
+            } else { // Ini motor
+                price = selectedItem.price;
+            }
+
+            document.getElementById('modalPriceDisplay').textContent = formatRupiah(price);
+        }
+
+        function sendToWA() {
+            const isDriver = document.getElementById('opt_driver').checked;
+            let price = 0;
+            let optionText = "Lepas Kunci";
+
+            if (selectedItem.priceDriver) {
+                price = isDriver ? selectedItem.priceDriver : selectedItem.price;
+                optionText = isDriver ? "Dengan Supir" : "Lepas Kunci";
+            } else {
+                price = selectedItem.price;
+                optionText = "Lepas Kunci";
+            }
+
+            const phone = "6281298765432"; // Ganti dengan nomor WA asli
+            const message = `Halo PUVERCOTTRAVEL, saya ingin memesan:
+            
+*Unit:* ${selectedItem.name}
+*Opsi:* ${optionText}
+*Estimasi Harga:* ${formatRupiah(price)} / hari
+
+Mohon info ketersediaan tanggalnya. Terima kasih.`;
+
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('bookingModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCars();
+            renderMotors();
+        });
+
+    </script>
+</body>
+</html>
